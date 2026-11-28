@@ -1,0 +1,4 @@
+{
+  "parent": "item/generated",
+  "textures": { "layer0": "units_nnt:item/nightvision_chip" }
+}

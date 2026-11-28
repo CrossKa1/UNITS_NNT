@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "units_nnt"
+version = "1.0.1"
+displayName = "UNITS_NNT"
+authors = "${mod_authors}"
+logoFile = "logo.png"
+logoBlur = false
+description = '''
+NNT, new nori toilet, i crosska1 toj
+'''
+
+[[dependencies.units_nnt]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.units_nnt]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
