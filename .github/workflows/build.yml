@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -16,17 +16,36 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract uploaded source archive
+        if: github.event_name != 'pull_request' && hashFiles('src (1).zip') != ''
+        run: |
+          unzip -o "src (1).zip" -d .
+          rm "src (1).zip"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import project sources from uploaded archive"
+            git push
+          fi
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
+
       - name: Build Forge mod
         run: gradle --no-daemon build
+
       - name: Upload build artifacts
         if: success()
         uses: actions/upload-artifact@v4
